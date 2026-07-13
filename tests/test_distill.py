@@ -70,6 +70,13 @@ def test_codex_envelopes_roles_unknown_and_redacted_cwd(tmp_path):
     assert "longsecretvalue" not in (out / "codex-stats.json").read_text()
 
 
+def test_embedded_bearer_preserves_following_context():
+    sys.path.insert(0, str(ROOT / "scripts")); from distill import redact
+    result = redact('curl -H "Authorization: Bearer abc12345" https://example.test')
+    assert "abc12345" not in result
+    assert "https://example.test" in result
+
+
 def test_all_redaction_classes_and_full_pem():
     sys.path.insert(0, str(ROOT / "scripts")); from distill import redact
     secrets = ["sk-abcdefghijk", "ghp_abcdefghijk", "github_pat_abcdefghijk", "gsk_abcdefghijk", "AKIA1234567890ABCDEF", "xoxb-abc-def",

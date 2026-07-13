@@ -16,7 +16,7 @@ PATTERNS = [
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     re.compile(r"\bxox[bap]-[A-Za-z0-9-]+"),
     re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"),
-    re.compile(r"(?i)\bBearer\s+\S+"),
+    re.compile(r"(?i)\bBearer\s+[^\s\"'<>]+"),
     re.compile(r"(?i)(\bAuthorization\s*:\s*)[^\s\"'<>]+(?:\s+[^\s\"'<>]+)?"),
     re.compile(r"\b([a-z][a-z0-9+.-]*://)[^\s/@:]+:[^\s/@]+@", re.I),
     re.compile(r"(?i)\b(api_key|token|secret|password|passwd)(\s*[=:]\s*)\S{8,}"),
