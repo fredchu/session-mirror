@@ -153,7 +153,9 @@ def history(args):
     write_text(out / "history-stats.md", "\n".join(lines) + "\n")
 
 
-DENY = ["Caveat:", "<command-name>", "<local-command", "<system-reminder", "[Request interrupted"]
+DENY = ["Caveat:", "<command-name>", "<command-message>", "<local-command", "<system-reminder",
+        "<task-notification", "<teammate-message", "Another Claude session sent a message",
+        "[Request interrupted"]
 
 
 def user_text(record):
