@@ -17,7 +17,7 @@ PATTERNS = [
     re.compile(r"\bxox[bap]-[A-Za-z0-9-]+"),
     re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"),
     re.compile(r"(?i)\bBearer\s+\S+"),
-    re.compile(r"(?im)^\s*Authorization\s*:\s*\S.*$"),
+    re.compile(r"(?i)(\bAuthorization\s*:\s*)[^\s\"'<>]+(?:\s+[^\s\"'<>]+)?"),
     re.compile(r"\b([a-z][a-z0-9+.-]*://)[^\s/@:]+:[^\s/@]+@", re.I),
     re.compile(r"(?i)\b(api_key|token|secret|password|passwd)(\s*[=:]\s*)\S{8,}"),
     re.compile(r"\b(?:[0-9a-fA-F]{32,}|[A-Za-z0-9+/]{32,}={0,2})\b"),
@@ -27,7 +27,9 @@ PATTERNS = [
 def redact(value):
     text = PEM.sub(MASK, str(value))
     for i, pattern in enumerate(PATTERNS):
-        if i == 6:
+        if i == 5:
+            text = pattern.sub(lambda m: m.group(1) + MASK, text)
+        elif i == 6:
             text = pattern.sub(lambda m: m.group(1) + MASK + "@", text)
         elif i == 7:
             text = pattern.sub(lambda m: m.group(1) + m.group(2) + MASK, text)
@@ -180,7 +182,8 @@ def transcripts(args):
         indices = range(n)
     else:
         mid = n // 2 - args.middle // 2
-        indices = sorted(set(range(0, args.oldest)) | set(range(mid, mid + args.middle)) | set(range(n - args.newest, n)))
+        window = lambda start, count: {i for i in range(start, start + count) if 0 <= i < n}
+        indices = sorted(window(0, args.oldest) | window(mid, args.middle) | window(n - args.newest, args.newest))
     deny = load_list(args.deny_prefixes, DENY); denied = Counter(); interruptions = 0; samples = []
     for i in indices:
         used = 0
@@ -231,7 +234,6 @@ def codex(args):
                 if file_cwd is None: file_cwd = cwd
             if not known:
                 stats["unknown_records"] += 1
-            if file_role is not None and file_cwd is not None: break
         if file_role: roles[file_role] += 1
         if file_cwd: cwds[file_cwd.replace(home, "~", 1) if file_cwd.startswith(home) else file_cwd] += 1
         if file_role is None and file_cwd is None: stats["unknown_schema"] = stats.get("unknown_schema", 0) + 1
@@ -242,9 +244,15 @@ def codex(args):
 
 
 def parser():
+    def nonnegative(value):
+        value = int(value)
+        if value < 0:
+            raise argparse.ArgumentTypeError("must be non-negative")
+        return value
+
     p = argparse.ArgumentParser(); sub = p.add_subparsers(required=True)
     h = sub.add_parser("history"); h.add_argument("path"); h.add_argument("--out", default="mirror-workdir"); h.add_argument("--top", type=int, default=20); h.add_argument("--threshold", type=int, default=5); h.add_argument("--themes"); h.add_argument("--phrases"); h.add_argument("--exclude-project", action="append", default=[]); h.set_defaults(func=history)
-    t = sub.add_parser("transcripts"); t.add_argument("path"); t.add_argument("--out", default="mirror-workdir"); t.add_argument("--oldest", type=int, default=10); t.add_argument("--middle", type=int, default=15); t.add_argument("--newest", type=int, default=15); t.add_argument("--deny-prefixes"); t.set_defaults(func=transcripts)
+    t = sub.add_parser("transcripts"); t.add_argument("path"); t.add_argument("--out", default="mirror-workdir"); t.add_argument("--oldest", type=nonnegative, default=10); t.add_argument("--middle", type=nonnegative, default=15); t.add_argument("--newest", type=nonnegative, default=15); t.add_argument("--deny-prefixes"); t.set_defaults(func=transcripts)
     c = sub.add_parser("codex"); c.add_argument("path"); c.add_argument("--out", default="mirror-workdir"); c.add_argument("--top", type=int, default=20); c.set_defaults(func=codex)
     return p
 

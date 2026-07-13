@@ -30,3 +30,11 @@ def test_claude_projects_depth_classification(tmp_path):
     rows = {x["tool"]: x for x in inventory(tmp_path)["sources"]}
     assert rows["Claude projects"]["files"] == 1
     assert rows["Claude subagents"]["files"] == 1
+
+
+def test_markdown_includes_signature(tmp_path):
+    sessions = tmp_path / ".codex/sessions"; sessions.mkdir(parents=True)
+    (sessions / "a.jsonl").write_text("{}\n")
+    rendered = markdown(inventory(tmp_path))
+    assert "| Signature |" in rendered
+    assert "dir of JSONL rollout files" in rendered

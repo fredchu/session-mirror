@@ -71,9 +71,9 @@ def inventory(home, deep=False):
 
 
 def markdown(data):
-    lines = ["| Tool | Path | Files | Bytes | Mtime range |", "|---|---|---:|---:|---|"]
-    if not data["sources"]: lines.append("| no sources found | — | 0 | 0 | — |")
-    for x in data["sources"]: lines.append(f"| {x['tool']} | {x['path']} | {x['files']} | {x['bytes']} | {x['oldest']} → {x['newest']} |")
+    lines = ["| Tool | Path | Files | Bytes | Mtime range | Signature |", "|---|---|---:|---:|---|---|"]
+    if not data["sources"]: lines.append("| no sources found | — | 0 | 0 | — | — |")
+    for x in data["sources"]: lines.append(f"| {x['tool']} | {x['path']} | {x['files']} | {x['bytes']} | {x['oldest']} → {x['newest']} | {x['signature']} |")
     lines += ["", "## Skipped/unknown"]
     lines += [f"- {x['path']}: {x['reason']}" for x in data["skipped_unknown"]] or ["- none"]
     return "\n".join(lines)
