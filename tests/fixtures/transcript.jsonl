@@ -1,0 +1,4 @@
+{"type":"user","message":{"content":"hello"}}
+{"type":"user","message":{"content":[{"type":"text","text":"one"},{"type":"tool_result","content":"excluded"},{"type":"text","text":"two"}]}}
+{"type":"user","isMeta":true,"message":{"content":"excluded"}}
+{"unknown":"shape"}
