@@ -22,7 +22,7 @@ mutating: true
 # session-mirror
 
 > "People lie in journals. They perform in therapy. Nobody performs for a coding agent."
-> — original prompt author (unknown, see Attribution)
+> — Machina (@EXM7777), see Attribution
 
 On this machine sits the most honest record of the user's mind that has ever existed:
 every session they ran with AI agents. What they build, what they abandon, what they ask
@@ -183,7 +183,7 @@ after per-diff approval. Nothing else persistent is written.
 ## Attribution
 
 The six-phase concept, the honesty thesis, and the evidence-discipline rules are adapted
-from a prompt by an author we could not identify, seen on Twitter/X via a friend's share
-in July 2026. The epigraph above is the only verbatim quotation. We are grateful — this
-skill exists because that prompt was worth keeping. If you are the author (or know who
-is): please open an issue; we will credit you however you prefer.
+from "This prompt will change your life" by Machina (@EXM7777), published on X on
+2026-07-07: https://x.com/EXM7777/status/2074501620235465089 — the epigraph above is the
+only verbatim quotation. This skill exists because that prompt was worth keeping.
+Thank you, Machina.

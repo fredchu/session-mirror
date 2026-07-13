@@ -1,7 +1,7 @@
 # session-mirror
 
 > "People lie in journals. They perform in therapy. Nobody performs for a coding agent."
-> — original prompt author (unknown; see [Attribution](#attribution))
+> — [Machina (@EXM7777)](https://x.com/EXM7777/status/2074501620235465089), whose prompt this skill is built on (see [Attribution](#attribution))
 
 A cross-agent skill that mines the AI-agent session archives already sitting on your
 machine — Claude Code, Codex CLI, opencode, Pi, Hermes — into an evidence-backed mirror
@@ -79,11 +79,13 @@ your logs.
 ## Attribution
 
 The six-phase concept (excavate → distill → interview → mirror → leverage → residue),
-the honesty thesis, and the evidence-discipline rules are adapted from a prompt shared
-on Twitter/X in July 2026 by an author we tried and failed to identify (it reached us
-secondhand). The epigraph is the only verbatim quotation. All code and prose in this
-repo are original writing. **If you are the author, or know who is: please open an
-issue — we would love to credit you properly, however you prefer.**
+the honesty thesis, and the evidence-discipline rules are adapted from
+["This prompt will change your life"](https://x.com/EXM7777/status/2074501620235465089)
+by **Machina ([@EXM7777](https://x.com/EXM7777))**, published on X on 2026-07-07. The
+epigraph is the only verbatim quotation; all code and prose in this repo are original
+writing. This skill exists because that prompt was worth keeping — thank you, Machina.
+(The repo initially shipped with an "author unknown, please claim credit" notice; the
+source was found the next day and this attribution added.)
 
 ## License
 
@@ -94,7 +96,7 @@ MIT (this repo's code and prose). See [LICENSE](LICENSE).
 # session-mirror（繁體中文）
 
 > 「人會在日記裡說謊，會在心理師面前表演。但沒有人會對 coding agent 演戲。」
-> ——原 prompt 作者（佚名，見下方〈致謝〉）
+> ——[Machina（@EXM7777）](https://x.com/EXM7777/status/2074501620235465089)，本 skill 改編自他的 prompt（見下方〈致謝〉）
 
 一個跨 agent 的 skill：把你機器上早就存在的 AI agent 對話紀錄（Claude Code、Codex
 CLI、opencode、Pi、Hermes）挖掘成一面有收據的鏡子——你反覆回到什麼、放棄什麼、
@@ -147,10 +149,11 @@ Code、Codex CLI、Pi、Hermes（含各 profile）——先印出目標清單、
 ## 致謝
 
 六階段概念（挖掘→蒸餾→訪談→鏡子→槓桿→殘留）、誠實紀錄的命題、以及證據紀律，改編自
-2026 年 7 月在 Twitter/X 流傳的一份 prompt。它是輾轉分享到我們手上的，我們試著找出
-原作者但沒有成功；題頭那三句話是全 repo 唯一逐字引用。這個 skill 之所以存在，是因為
-那份 prompt 值得被留下來——**如果你是原作者，或知道原作者是誰，請開 issue，我們非常
-樂意用你希望的方式補上署名。**
+**Machina（[@EXM7777](https://x.com/EXM7777)）** 2026-07-07 發表於 X 的
+[〈This prompt will change your life〉](https://x.com/EXM7777/status/2074501620235465089)。
+題頭那三句話是全 repo 唯一逐字引用；本 repo 的程式碼與文字皆為原創撰寫。這個 skill
+之所以存在，是因為那份 prompt 值得被留下來——謝謝你，Machina。
+（本 repo 首發時原作者尚未尋獲、曾公開徵署名；隔天找到來源，隨即補上本段。）
 
 ## 授權
 
